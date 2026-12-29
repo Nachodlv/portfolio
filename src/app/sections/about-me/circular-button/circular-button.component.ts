@@ -14,11 +14,6 @@ export class CircularButtonComponent implements AfterViewInit {
   readonly buttonPopover = input<string>();
   readonly text = input<string>();
 
-  // Popover Dropdown
-  readonly dropdownToggle = input<boolean>();
-  readonly ariaControls = input<string>();
-  readonly popOverId = input<string>();
-
   // SVG Position
   readonly width = input(0);
   readonly height = input(0);
