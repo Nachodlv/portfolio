@@ -1,22 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import {Component} from '@angular/core';
 import {Work} from './work-experience/work';
+import {WorkExperienceComponent} from './work-experience/work-experience.component';
 
 @Component({
   selector: 'app-working-experience',
+  imports: [WorkExperienceComponent],
   templateUrl: './working-experiences.component.html',
-  styleUrls: ['./working-experiences.component.scss']
+  styleUrl: './working-experiences.component.scss',
 })
-export class WorkingExperiencesComponent implements OnInit {
-
-  works: Work[] = [];
-
-  constructor() { }
-
-  ngOnInit() {
-    const path = '../../../../assets/images/work-experience/sirius-logo.svg';
-    this.works = [
-      new Work('Sirius Software', path, new Date())
-    ];
-  }
-
+export class WorkingExperiencesComponent {
+  protected readonly works = [
+    new Work('Sirius Software', '../../../../assets/images/work-experience/sirius-logo.svg', new Date()),
+  ];
 }

@@ -1,29 +1,42 @@
-<carousel [interval]='0' id="media-carousel" (mouseenter)="mouseEnterCarousel()" (mouseleave)="mouseExitCarousel()">
-  <slide *ngFor="let media of media; let i = index">
-    <div [ngSwitch]="media.type" class="carousel-slide">
-      <div *ngSwitchCase="mediaType.VIDEO" class="iframe-container">
-        <iframe [src]="urlsSanitized[i]" frameborder="0"
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
+<carousel [interval]="0" id="media-carousel" (mouseenter)="carouselHovered.set(true)" (mouseleave)="carouselHovered.set(false)">
+  @for (media of media(); track $index) {
+    <slide>
+      <div class="carousel-slide">
+        @switch (media.type) {
+          @case (mediaType.VIDEO) {
+            <div class="iframe-container">
+              <iframe [src]="urlsSanitized()[$index]" frameborder="0"
+                      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen></iframe>
+            </div>
+          }
+          @case (mediaType.IMAGE) {
+            <div class="image-container">
+              @if (media.isDiagram) {
+                <a [href]="media.source" target="_blank" rel="noopener" class="diagram-link">
+                  <img [src]="media.source" [alt]="media.title" class="diagram-image">
+                  <span class="btn btn-dark btn-sm diagram-label">Open {{media.title | lowercase}} at full size</span>
+                </a>
+              } @else {
+                <img [src]="media.source" alt="Image not found" class="carousel-image" [ngClass]="{'full-height': media.fullHeight}">
+              }
+            </div>
+          }
+          @case (mediaType.TEXT) {
+            <div class="text-container align-content-center">
+              <h1>{{media.title}}</h1>
+            </div>
+          }
+        }
+        @if (!media.isDiagram && media.type !== mediaType.TEXT) {
+          <div class="carousel-caption d-none d-md-block">
+            <h3>{{media.title}}</h3>
+            <p>{{media.description}}</p>
+          </div>
+        }
+        <div class="carousel-overlay"
+             [ngClass]="{'carousel-overlay-opaque': carouselHovered(), 'carousel-overlay-not-opaque': !carouselHovered()}"></div>
       </div>
-      <div *ngSwitchCase="mediaType.IMAGE" class="image-container">
-        <a *ngIf="media.isDiagram; else plainImage" [href]="media.source" target="_blank" rel="noopener" class="diagram-link">
-          <img [src]="media.source" [alt]="media.title" class="diagram-image">
-          <span class="btn btn-dark btn-sm diagram-label">Open {{media.title | lowercase}} at full size</span>
-        </a>
-        <ng-template #plainImage>
-          <img [src]="media.source" alt="Image not found" class="carousel-image" [ngClass]="{'full-height': media.fullHeight}">
-        </ng-template>
-      </div>
-      <div *ngSwitchCase="mediaType.TEXT" class="text-container align-content-center">
-        <h1>{{media.title}}</h1>
-      </div>
-      <div *ngIf="!media.isDiagram && media.type !== mediaType.TEXT" class="carousel-caption d-none d-md-block">
-        <h3>{{media.title}}</h3>
-        <p>{{media.description}}</p>
-      </div>
-      <div class="carousel-overlay"
-           [ngClass]="{'carousel-overlay-opaque': carouselHovered, 'carousel-overlay-not-opaque': !carouselHovered}"></div>
-    </div>
-  </slide>
+    </slide>
+  }
 </carousel>

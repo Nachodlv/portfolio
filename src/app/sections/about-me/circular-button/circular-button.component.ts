@@ -1,40 +1,33 @@
-import {AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, input, viewChild} from '@angular/core';
+import {PopoverModule} from 'ngx-bootstrap/popover';
 
 @Component({
   selector: 'app-circular-button',
+  imports: [PopoverModule],
   templateUrl: './circular-button.component.html',
-  styleUrls: ['./circular-button.component.scss']
+  styleUrl: './circular-button.component.scss',
 })
-export class CircularButtonComponent implements OnInit, AfterViewInit {
+export class CircularButtonComponent implements AfterViewInit {
 
-  svgElementsSelected: SVGSVGElement;
-
-  @Input() svg: string;
-  @Input() href: string;
-  @Input() buttonPopover: string;
-  @Input() text: string;
+  readonly svg = input.required<string>();
+  readonly href = input<string>();
+  readonly buttonPopover = input<string>();
+  readonly text = input<string>();
 
   // Popover Dropdown
-  @Input() dropdownToggle: boolean;
-  @Input() ariaControls: string;
-  @Input() popOverId: string;
+  readonly dropdownToggle = input<boolean>();
+  readonly ariaControls = input<string>();
+  readonly popOverId = input<string>();
 
   // SVG Position
-  @Input() width = 0;
-  @Input() height = 0;
-  @Input() x = 0;
-  @Input() y = 0;
+  readonly width = input(0);
+  readonly height = input(0);
+  readonly x = input(0);
+  readonly y = input(0);
 
-  @ViewChild('svgElement') svgElement: ElementRef;
-
-  constructor() { }
-
-  ngOnInit(): void {
-
-  }
+  private readonly svgElement = viewChild.required<ElementRef<SVGSVGElement>>('svgElement');
 
   ngAfterViewInit() {
-    this.svgElement.nativeElement.innerHTML = this.svg;
+    this.svgElement().nativeElement.innerHTML = this.svg();
   }
-
 }

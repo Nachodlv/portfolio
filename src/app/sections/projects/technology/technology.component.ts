@@ -1,19 +1,13 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, input} from '@angular/core';
+import {PopoverModule} from 'ngx-bootstrap/popover';
 import {Technology} from '../../../models/technologies';
 
 @Component({
   selector: 'app-technology',
+  imports: [PopoverModule],
   templateUrl: './technology.component.html',
-  styleUrls: ['./technology.component.scss']
+  styleUrl: './technology.component.scss',
 })
-export class TechnologyComponent implements OnInit {
-
-  @Input() public technology: Technology;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
-
+export class TechnologyComponent {
+  readonly technology = input.required<Technology>();
 }

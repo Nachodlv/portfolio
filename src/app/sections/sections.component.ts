@@ -1,60 +1,47 @@
-import {Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {TabDirective, TabsetComponent} from "ngx-bootstrap";
-import {ActivatedRoute, Router, NavigationEnd} from "@angular/router";
-import {Subscription} from "rxjs";
-import {filter} from "rxjs/operators";
+import {Location} from '@angular/common';
+import {Component, inject, signal} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {NavigationEnd, Router, RouterOutlet} from '@angular/router';
+import {TabsModule} from 'ngx-bootstrap/tabs';
+import {filter} from 'rxjs';
+import {AboutMeComponent} from './about-me/about-me.component';
 
 @Component({
   selector: 'app-sections',
+  imports: [AboutMeComponent, RouterOutlet, TabsModule],
   templateUrl: './sections.component.html',
-  styleUrls: ['./sections.component.scss'],
+  styleUrl: './sections.component.scss',
 })
-export class SectionsComponent implements OnInit, OnDestroy {
+export class SectionsComponent {
 
-  @ViewChild('tabs', { static: false }) tabsComponent?: TabsetComponent;
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
-  private tabsUrl = [
-    'professional-projects',
-    'talks',
-    'personal-projects',
-    'all-projects',
+  protected readonly tabs = [
+    { heading: 'Professional Projects', url: 'professional-projects' },
+    { heading: 'Talks', url: 'talks' },
+    { heading: 'Personal Projects', url: 'personal-projects' },
+    { heading: 'All Projects', url: 'all-projects' },
   ];
 
-  private routerSubscription?: Subscription;
+  protected readonly activeUrl = signal(this.getUrlOfCurrentTab());
 
-  constructor(private router: Router, private route: ActivatedRoute) {}
-
-  ngOnInit() {
-    // Set initial active tab based on current route
-    this.updateActiveTab();
-
-    // Subscribe to route changes to update active tab
-    this.routerSubscription = this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
-        this.updateActiveTab();
-      });
+  constructor() {
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd), takeUntilDestroyed())
+      .subscribe(() => this.activeUrl.set(this.getUrlOfCurrentTab()));
   }
 
-  ngOnDestroy() {
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
+  protected onSelect(url: string): void {
+    // The tab matching the address is selected before the router's first navigation ends, so the browser's address is
+    // checked instead of the router's. Otherwise, a link to a project would be replaced by a link to its tab.
+    if (!this.location.path().includes(url)) {
+      this.router.navigate([`/${url}`]);
     }
   }
 
-  private updateActiveTab() {
-    let urlPath = this.router.url;
-    this.tabsUrl.forEach((tabUrl, index) => {
-      if (!this.tabsComponent?.tabs[index]) {
-        return;
-      }
-      this.tabsComponent.tabs[index].active = urlPath.includes(tabUrl);
-    });
-  }
-
-  onSelect(data: TabDirective, index: number): void {
-    if (this.tabsUrl[index] && !this.router.url.includes(this.tabsUrl[index])) {
-      this.router.navigate([`/${this.tabsUrl[index]}`]);
-    }
+  private getUrlOfCurrentTab(): string {
+    const path = this.location.path();
+    return (this.tabs.find(tab => path.includes(tab.url)) ?? this.tabs[0]).url;
   }
 }

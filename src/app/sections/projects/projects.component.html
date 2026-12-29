@@ -4,8 +4,10 @@
            [(ngModel)]="searchInput">
   </div>
   <div class="row">
-    <div *ngFor="let project of projects | searchProject: searchInput; let i = index" class="project-content col-lg-4 col-md-6">
+    @for (project of projects | searchProject: searchInput(); track project.id) {
+      <div class="project-content col-lg-4 col-md-6">
         <app-project [project]="project"></app-project>
-    </div>
+      </div>
+    }
   </div>
 </div>

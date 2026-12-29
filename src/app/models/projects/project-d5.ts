@@ -1,6 +1,6 @@
 import {Technologies} from '../technologies';
 import {ProjectMedia, ProjectMediaType} from '../project-media';
-import {Project, ProjectDetails, ProjectDetailsPositioning} from '../project';
+import {Project, ProjectDetails} from '../project';
 
 const projectD5 = new Project(
   'project-d5',

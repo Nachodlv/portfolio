@@ -1,25 +1,20 @@
-import {Component, OnInit} from '@angular/core';
-import {Curriculum} from './curriculum';
+import {Component} from '@angular/core';
+import {BsDropdownModule} from 'ngx-bootstrap/dropdown';
 import {userIcon} from '../../../svgs/svgs';
+import {CircularButtonComponent} from '../circular-button/circular-button.component';
+import {Curriculum} from './curriculum';
 
 @Component({
   selector: 'app-curriculum-dropdown',
+  imports: [BsDropdownModule, CircularButtonComponent],
   templateUrl: './curriculum-dropdown.component.html',
-  styleUrls: ['./curriculum-dropdown.component.scss']
+  styleUrl: './curriculum-dropdown.component.scss',
 })
-export class CurriculumDropdownComponent implements OnInit {
+export class CurriculumDropdownComponent {
+  protected readonly userIcon = userIcon;
 
-  public curriculum: Curriculum[];
-  userIcon = userIcon;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-    this.curriculum = [
-      new Curriculum('assets/documents/curriculum/CurriculumEN.pdf', 'English'),
-      new Curriculum('assets/documents/curriculum/CurriculumES.pdf', 'Spanish'),
-    ];
-  }
-
+  protected readonly curriculums = [
+    new Curriculum('assets/documents/curriculum/CurriculumEN.pdf', 'English'),
+    new Curriculum('assets/documents/curriculum/CurriculumES.pdf', 'Spanish'),
+  ];
 }

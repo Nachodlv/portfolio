@@ -1,33 +1,27 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, inject, signal} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {ActivatedRoute} from '@angular/router';
+import {Project} from '../../models/project';
 import {ProjectGroup} from '../../models/project-group';
-import {ActivatedRoute} from "@angular/router";
-import {Project} from "../../models/project";
+import {SearchProjectPipe} from '../../pipes/search-project.pipe';
+import {ProjectComponent} from './project/project.component';
 
 @Component({
   selector: 'app-projects',
+  imports: [FormsModule, ProjectComponent, SearchProjectPipe],
   templateUrl: './projects.component.html',
-  styleUrls: ['./projects.component.scss'],
+  styleUrl: './projects.component.scss',
   host: {
-    class: 'w-100'
-  }
+    class: 'w-100',
+  },
 })
-export class ProjectsComponent implements OnInit {
+export class ProjectsComponent {
 
-  @Input() projectGroups: ProjectGroup[];
+  protected readonly searchInput = signal('');
+  protected readonly projects: Project[];
 
-  public searchInput = '';
-  public projects : Project[];
-
-  constructor(private route: ActivatedRoute) {
-  }
-
-  ngOnInit() {
-    if (!this.projectGroups) {
-      this.projectGroups = this.route.snapshot.data['projectGroups'];
-    }
-    this.projects = [].concat(...this.projectGroups.map(group => {
-      return group.projects;
-    }));
-    console.log(this.projects);
+  constructor() {
+    const projectGroups: ProjectGroup[] = inject(ActivatedRoute).snapshot.data['projectGroups'];
+    this.projects = projectGroups.flatMap(group => group.projects);
   }
 }

@@ -6,9 +6,11 @@
 
     <ul id="basic-link-dropdown" *dropdownMenu class="dropdown-menu"
         role="menu" aria-labelledby="basic-link">
-      <li *ngFor="let curriculum of curriculum">
-        <a class="dropdown-item" [href]="curriculum.fileName"
-           download="Curriculum - Ignacio de la Vega.pdf">{{curriculum.name}}</a>
-      </li>
+      @for (curriculum of curriculums; track curriculum.name) {
+        <li>
+          <a class="dropdown-item" [href]="curriculum.fileName"
+             download="Curriculum - Ignacio de la Vega.pdf">{{curriculum.name}}</a>
+        </li>
+      }
     </ul>
 </div>

@@ -33,13 +33,13 @@ export class ProjectTime {
 }
 
 export class Project {
-  public finished: boolean = true;
+  public finished = true;
 
   constructor(
     public id: string,
     public title: string,
     public image: ProjectMedia,
-    public technologies: Technology[],
+    public technologies: Technology[] | undefined,
     public media: ProjectMedia[],
     public description: string[],
     public time: ProjectTime,
@@ -50,7 +50,7 @@ export class Project {
   }
 
   setFinished(finished: boolean) : Project {
-    let newProject: Project = {... this};
+    const newProject: Project = {... this};
     newProject.finished = finished;
     return newProject;
   }

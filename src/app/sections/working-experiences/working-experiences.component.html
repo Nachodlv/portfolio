@@ -1,6 +1,8 @@
 <div id="working-experiences">
   <h5>Work experience</h5>
-  <div *ngFor="let work of works">
-    <app-work-experience [work]="work"></app-work-experience>
-  </div>
+  @for (work of works; track work.name) {
+    <div>
+      <app-work-experience [work]="work"></app-work-experience>
+    </div>
+  }
 </div>

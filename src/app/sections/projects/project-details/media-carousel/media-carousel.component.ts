@@ -1,39 +1,24 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {DomSanitizer, SafeUrl} from '@angular/platform-browser';
+import {LowerCasePipe, NgClass} from '@angular/common';
+import {Component, computed, inject, input, signal} from '@angular/core';
+import {DomSanitizer} from '@angular/platform-browser';
+import {CarouselModule} from 'ngx-bootstrap/carousel';
 import {ProjectMedia, ProjectMediaType} from '../../../../models/project-media';
-
 
 @Component({
   selector: 'app-media-carousel',
+  imports: [CarouselModule, LowerCasePipe, NgClass],
   templateUrl: './media-carousel.component.html',
-  styleUrls: ['./media-carousel.component.scss']
+  styleUrl: './media-carousel.component.scss',
 })
-export class MediaCarouselComponent implements OnInit {
+export class MediaCarouselComponent {
 
-  @Input() media: ProjectMedia[];
-  public mediaType = ProjectMediaType;
-  public urlsSanitized?: SafeUrl[] = [];
-  public carouselHovered: boolean;
+  readonly media = input.required<ProjectMedia[]>();
 
-  constructor(public sanitizer: DomSanitizer) {
-  }
+  protected readonly mediaType = ProjectMediaType;
+  protected readonly carouselHovered = signal(false);
 
-  ngOnInit() {
-    this.media.forEach((media) => {
-      this.urlsSanitized.push(this.sanitizeUrl(media.source));
-    });
-  }
+  private readonly sanitizer = inject(DomSanitizer);
 
-  private sanitizeUrl(url: string) {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-  }
-
-  public mouseEnterCarousel() {
-    this.carouselHovered = true;
-  }
-
-  public mouseExitCarousel() {
-    this.carouselHovered = false;
-  }
-
+  protected readonly urlsSanitized = computed(() =>
+    this.media().map(media => this.sanitizer.bypassSecurityTrustResourceUrl(media.source ?? '')));
 }

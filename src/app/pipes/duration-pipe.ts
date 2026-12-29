@@ -4,7 +4,7 @@ import {TimeTaken} from '../models/project';
 @Pipe({name: 'duration'})
 export class DurationPipe implements PipeTransform {
 
-  private static getTimeTaken(value: number, period: string): string {
+  private static getTimeTaken(value: number | undefined, period: string): string {
     return value === undefined || value === 0 ? '' : `${value} ${(value === 1 ? period : `${period}s`)} `;
   }
 
