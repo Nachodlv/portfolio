@@ -58,7 +58,7 @@ export class ProjectComponent implements OnInit, OnDestroy {
       if (this.bsModalRef === modalRef) {
         this.bsModalRef = undefined;
       }
-      // The address already points somewhere else when the pop-up was closed by a navigation
+      // The address already points somewhere else when the modal was closed by a navigation
       if (this.location.path() === projectUrl) {
         this.location.replaceState(tabUrl);
       }
