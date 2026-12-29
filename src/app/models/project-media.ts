@@ -2,6 +2,8 @@
 export class ProjectMedia {
   public source: string;
   public fullHeight: boolean = true;
+  /** Shows the whole image instead of cropping it, with a link to open it at full size */
+  public isDiagram = false;
   public type: ProjectMediaType = ProjectMediaType.IMAGE;
   public title: string;
   public description: string;
@@ -21,6 +23,12 @@ export class ProjectMedia {
     return new ProjectMedia(undefined, ProjectMediaType.TEXT, title, description);
   }
 
+  public static newDiagramMedia(source: string, title: string): ProjectMedia {
+    const media = new ProjectMedia(source, ProjectMediaType.IMAGE, title);
+    media.isDiagram = true;
+    return media;
+  }
+
   public static getGoogleDriveUrl(imageId: string, width: number = 1000): string {
     return `https://lh3.googleusercontent.com/d/${imageId}=w${width}`;
   }
@@ -38,6 +46,5 @@ export class ProjectMedia {
 export enum ProjectMediaType {
   VIDEO,
   IMAGE,
-  PDF,
   TEXT
 }

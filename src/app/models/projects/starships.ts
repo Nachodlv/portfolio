@@ -8,7 +8,7 @@ const projectStarShip = new Project(
   new ProjectMedia('assets/images/projects/starships/starship2.png'),
   [Technologies.Java],
   [
-    new ProjectMedia('/assets/images/projects/starships/class-model.pdf', ProjectMediaType.PDF, 'Class model'),
+    ProjectMedia.newDiagramMedia('/assets/images/projects/starships/class-diagram.webp', 'Class diagram'),
     new ProjectMedia('/assets/images/projects/starships/starship1.png', ProjectMediaType.IMAGE),
     new ProjectMedia('/assets/images/projects/starships/starship2.png', ProjectMediaType.IMAGE),
     new ProjectMedia('/assets/images/projects/starships/starship3.png', ProjectMediaType.IMAGE),

@@ -15,9 +15,6 @@ import {TechnologyComponent} from './sections/projects/technology/technology.com
 import {ProjectDetailsComponent} from './sections/projects/project-details/project-details.component';
 import {DurationPipe} from './pipes/duration-pipe';
 import {MediaCarouselComponent} from './sections/projects/project-details/media-carousel/media-carousel.component';
-import {PdfViewerModule} from 'ng2-pdf-viewer';
-import {NgxExtendedPdfViewerModule} from 'ngx-extended-pdf-viewer';
-import {PdfModalComponent} from './sections/projects/project-details/pdf-modal/pdf-modal.component';
 import {CurriculumDropdownComponent} from './sections/about-me/curriculum-dropdown/curriculum-dropdown.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {SearchProjectPipe} from './pipes/search-project.pipe';
@@ -40,7 +37,6 @@ import {TabsModule} from 'ngx-bootstrap/tabs';
     ProjectDetailsComponent,
     DurationPipe,
     MediaCarouselComponent,
-    PdfModalComponent,
     CurriculumDropdownComponent,
     SearchProjectPipe,
     CircularButtonComponent,
@@ -54,14 +50,12 @@ import {TabsModule} from 'ngx-bootstrap/tabs';
     CarouselModule.forRoot(),
     BsDropdownModule.forRoot(),
     BrowserAnimationsModule,
-    PdfViewerModule,
-    NgxExtendedPdfViewerModule,
     FormsModule,
     TabsModule.forRoot(),
   ],
   providers: [],
   bootstrap: [AppComponent],
-  entryComponents: [ProjectDetailsComponent, PdfModalComponent]
+  entryComponents: [ProjectDetailsComponent]
 })
 export class AppModule {
 }

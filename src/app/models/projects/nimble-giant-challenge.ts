@@ -12,7 +12,7 @@ const projectNimbleGiantChallenge = new Project(
     new ProjectMedia('/assets/images/projects/nimble-giant-challenge/nimble-giant-challenge2.gif', ProjectMediaType.IMAGE),
     new ProjectMedia('/assets/images/projects/nimble-giant-challenge/nimble-giant-challenge3.png', ProjectMediaType.IMAGE),
     new ProjectMedia('/assets/images/projects/nimble-giant-challenge/nimble-giant-challenge4.png', ProjectMediaType.IMAGE),
-    new ProjectMedia('/assets/images/projects/nimble-giant-challenge/nimble-giant-challenge5.pdf', ProjectMediaType.PDF),
+    ProjectMedia.newDiagramMedia('/assets/images/projects/nimble-giant-challenge/class-diagram.webp', 'Class diagram'),
   ], [
     'This game was made as a challenge for Nimble Giant game programmer role. It\'s a multiplayer shooter where you need to shoot the ' +
     'colored cubes. When a cube is hit is destroyed and all cubes of the same color next to this one will also be destroyed. The more ' +

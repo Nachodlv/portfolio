@@ -9,7 +9,7 @@ const projectGloomhaven = new Project(
   [Technologies.Unity, Technologies.CSharp],
   [
     new ProjectMedia('https://www.youtube.com/embed/rvleMYstowo', ProjectMediaType.VIDEO),
-    new ProjectMedia('/assets/images/projects/gloomhaven/gloomhaven.pdf', ProjectMediaType.PDF),
+    ProjectMedia.newDiagramMedia('/assets/images/projects/gloomhaven/class-diagram.webp', 'Class diagram'),
     new ProjectMedia('/assets/images/projects/gloomhaven/gloomhaven1.png', ProjectMediaType.IMAGE),
     new ProjectMedia('/assets/images/projects/gloomhaven/gloomhaven2.png', ProjectMediaType.IMAGE),
     new ProjectMedia('/assets/images/projects/gloomhaven/gloomhaven3.png', ProjectMediaType.IMAGE),
