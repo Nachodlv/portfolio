@@ -12,6 +12,11 @@
       <tab [heading]="tab.heading" [active]="tab.url === activeUrl()" (selectTab)="onSelect(tab.url)"></tab>
     }
   </tabset>
+  <noscript>
+    @for (tab of tabs; track tab.url) {
+      <a class="mr-3" [href]="'/' + tab.url">{{tab.heading}}</a>
+    }
+  </noscript>
 </div>
 
 <div class="section px-3">

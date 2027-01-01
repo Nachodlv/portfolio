@@ -4,10 +4,20 @@
            [(ngModel)]="searchInput">
   </div>
   <div class="row">
-    @for (project of projects | searchProject: searchInput(); track project.id) {
+    @for (project of projects() | searchProject: searchInput(); track project.id) {
       <div class="project-content col-lg-4 col-md-6">
         <app-project [project]="project"></app-project>
       </div>
     }
   </div>
 </div>
+@if (prerenderedProject) {
+  <div class="modal-backdrop show"></div>
+  <div class="modal show d-block overflow-auto">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <app-project-details [project]="prerenderedProject" [closeUrl]="'/' + tab().url"></app-project-details>
+      </div>
+    </div>
+  </div>
+}

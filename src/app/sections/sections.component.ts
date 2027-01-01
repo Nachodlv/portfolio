@@ -4,6 +4,7 @@ import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {NavigationEnd, Router, RouterOutlet} from '@angular/router';
 import {TabsModule} from 'ngx-bootstrap/tabs';
 import {filter} from 'rxjs';
+import {getTabOfPath, projectTabs} from '../models/project-tab';
 import {AboutMeComponent} from './about-me/about-me.component';
 
 @Component({
@@ -17,12 +18,7 @@ export class SectionsComponent {
   private readonly router = inject(Router);
   private readonly location = inject(Location);
 
-  protected readonly tabs = [
-    { heading: 'Professional Projects', url: 'professional-projects' },
-    { heading: 'Talks', url: 'talks' },
-    { heading: 'Personal Projects', url: 'personal-projects' },
-    { heading: 'All Projects', url: 'all-projects' },
-  ];
+  protected readonly tabs = projectTabs;
 
   protected readonly activeUrl = signal(this.getUrlOfCurrentTab());
 
@@ -33,15 +29,14 @@ export class SectionsComponent {
   }
 
   protected onSelect(url: string): void {
-    // The tab matching the address is selected before the router's first navigation ends, so the browser's address is
-    // checked instead of the router's. Otherwise, a link to a project would be replaced by a link to its tab.
-    if (!this.location.path().includes(url)) {
+    // The tab matching the address is also selected when the page loads. Navigating then would replace a project's
+    // address with its tab's.
+    if (url !== this.getUrlOfCurrentTab()) {
       this.router.navigate([`/${url}`]);
     }
   }
 
   private getUrlOfCurrentTab(): string {
-    const path = this.location.path();
-    return (this.tabs.find(tab => path.includes(tab.url)) ?? this.tabs[0]).url;
+    return getTabOfPath(this.location.path()).url;
   }
 }

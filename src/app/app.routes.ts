@@ -1,15 +1,15 @@
-import {Routes} from '@angular/router';
+import {ActivatedRouteSnapshot, Route, Routes} from '@angular/router';
 import {ProjectsComponent} from './sections/projects/projects.component';
-import {allProjects, personalGroup, professionalGroup, talksGroup} from './models/project-group';
+import {findProject, getTabOfProject, projectsPath, projectTabs} from './models/project-tab';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/professional-projects', pathMatch: 'full' },
-  { path: 'personal-projects', component: ProjectsComponent, data: { projectGroups: personalGroup } },
-  { path: 'personal-projects/:id', component: ProjectsComponent, data: { projectGroups: personalGroup } },
-  { path: 'talks', component: ProjectsComponent, data: { projectGroups: talksGroup } },
-  { path: 'talks/:id', component: ProjectsComponent, data: { projectGroups: talksGroup } },
-  { path: 'professional-projects', component: ProjectsComponent, data: { projectGroups: professionalGroup } },
-  { path: 'professional-projects/:id', component: ProjectsComponent, data: { projectGroups: professionalGroup } },
-  { path: 'all-projects', component: ProjectsComponent, data: { projectGroups: allProjects } },
-  { path: 'all-projects/:id', component: ProjectsComponent, data: { projectGroups: allProjects } },
+  // Not a redirect: a prerendered one drops the fragment, which old links need
+  { path: '', pathMatch: 'full', component: ProjectsComponent, data: { tab: projectTabs[0] } },
+  ...projectTabs.map((tab): Route => ({ path: tab.url, component: ProjectsComponent, data: { tab } })),
+  {
+    path: `${projectsPath}/:id`,
+    component: ProjectsComponent,
+    canMatch: [(_route, segments) => findProject(segments[1].path) !== undefined],
+    resolve: { tab: (route: ActivatedRouteSnapshot) => getTabOfProject(route.params['id']) },
+  },
 ];

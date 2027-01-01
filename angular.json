@@ -28,6 +28,8 @@
             },
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "static",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -35,6 +37,11 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "404.html",
+                "input": "src",
+                "output": "/"
               }
             ],
             "styles": [
@@ -93,6 +100,7 @@
           "options": {
             "buildTarget": "my-portofolio:build:production",
             "cname": "ignaciodelavega.com",
+            "noNotfound": true,
             "repo": "https://github.com/Nachodlv/portfolio",
             "name": "Nachodlv",
             "email": "ignacio.delavega@ing.austral.edu.ar"

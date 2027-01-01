@@ -1,5 +1,5 @@
 import {DatePipe, NgClass} from '@angular/common';
-import {Component, inject} from '@angular/core';
+import {Component, inject, Input} from '@angular/core';
 import {BsModalRef} from 'ngx-bootstrap/modal';
 import {Project, ProjectDetailsPositioning} from '../../../models/project';
 import {DurationPipe} from '../../../pipes/duration-pipe';
@@ -14,14 +14,16 @@ import {MediaCarouselComponent} from './media-carousel/media-carousel.component'
 })
 export class ProjectDetailsComponent {
 
-  /** Set by the modal's initial state, which can't write to signal inputs */
-  project!: Project;
+  /** Not signal inputs, because the modal's initial state can't write to them */
+  @Input({required: true}) project!: Project;
+  /** Where the close button leads when there is no modal to close */
+  @Input() closeUrl?: string;
 
   protected readonly ProjectDetailsPositioning = ProjectDetailsPositioning;
 
-  private readonly bsModalRef = inject(BsModalRef);
+  private readonly bsModalRef = inject(BsModalRef, {optional: true});
 
   protected closeModal() {
-    this.bsModalRef.hide();
+    this.bsModalRef?.hide();
   }
 }

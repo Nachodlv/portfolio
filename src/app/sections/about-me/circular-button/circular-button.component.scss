@@ -3,13 +3,9 @@
     background-color: var(--secondary-color);
     height: 60px;
     width: 60px;
-    padding: 5px;
+    padding: 12px;
     border-radius: 50px;
-
-    svg {
-      fill: var(--primary-color);
-      padding: 7px;
-    }
+    fill: var(--primary-color);
   }
 
   p {

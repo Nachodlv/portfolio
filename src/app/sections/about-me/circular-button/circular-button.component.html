@@ -1,8 +1,5 @@
 <a class="circular-button" [href]="href()" target="_blank" [popover]="buttonPopover()" triggers="mouseenter:mouseleave">
-  <div class="svg-container">
-    <svg #svgElement [attr.viewBox]="x() + ' ' + y() + ' ' + width() + ' ' + height()" >
-    </svg>
-  </div>
+  <div class="svg-container" [innerHTML]="svgElement()"></div>
   @if (text()) {
     <p>{{text()}}</p>
   }
