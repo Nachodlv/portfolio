@@ -17,9 +17,10 @@ const projectD5 = new Project(
   ], [
     'Project D5 is a slapstick party-platformer royale set in a weird and wonderful alien galaxy deep in the farthest ' +
     'reaches of space where you compete for fame and glory in the galaxy’s most popular gameshow!',
-    'The project is still in development.'
+    'I worked on its bots and navigation at Sumo Digital. The game has not been released yet.'
   ], {
     startDate: new Date(2024, 6),
+    finishDate: new Date(2026, 4),
   },
   [
     {name: 'Steam', link: 'https://store.steampowered.com/app/3734070/Project_D5/'},
@@ -27,9 +28,12 @@ const projectD5 = new Project(
   [
     ProjectDetails.constructResponsibilitiesDetails(
       [
-        'I\'m currently developing the bots that simulate players.'
+        'Developed bots that play in place of real players',
+        'Built a movement system that lets bots run, jump and grind through platforming levels',
+        'Taught bots to solve puzzles and avoid moving hazards',
+        'Worked on runtime navmesh generation and its performance'
       ]
     )
-  ]).setFinished(false);
+  ]);
 
 export {projectD5};

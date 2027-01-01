@@ -9,9 +9,8 @@ const projectExtractionShooter = new Project(
   [Technologies.UnrealEngine, Technologies.Cpp],
   [
   ], [
-    'During my time at Nimble Giant, I helped develop a AAA extraction shooter in Unreal Engine 6, which is still in ' +
-    'production.',
-    'I worked as the lead of the AI team and was in charge of three other programmers.'
+    'An unannounced AAA multiplayer extraction shooter, made with Unreal Engine 5.',
+    'I worked on it at Saber Latam, where I was the lead of the AI team.'
   ], {
     startDate: new Date(2021, 7),
     finishDate: new Date(2024, 1),
@@ -21,10 +20,12 @@ const projectExtractionShooter = new Project(
     ProjectDetails.constructResponsibilitiesDetails(
       [
         'Led the AI team',
-        'Implemented enemy AI that roams the open world',
-        'Developed AI systems using behavior trees and EQS',
-        'Worked with navmesh generation and navigation systems',
-        'Implemented open-world AI optimizations'
+        'Built squad behaviour, including flanking and cover',
+        'Built combat positioning with EQS, plus runtime debugging tools',
+        'Extended AI perception with smell and shared team senses',
+        'Added AI factions, so enemies can fight each other as well as the player',
+        'Improved navigation, including jump links, and integrated Smart Objects',
+        'Optimised AI for a large open world'
       ]
     )
   ]);
