@@ -94,17 +94,6 @@
               "src/**/*.html"
             ]
           }
-        },
-        "deploy": {
-          "builder": "angular-cli-ghpages:deploy",
-          "options": {
-            "buildTarget": "my-portofolio:build:production",
-            "cname": "ignaciodelavega.com",
-            "noNotfound": true,
-            "repo": "https://github.com/Nachodlv/portfolio",
-            "name": "Nachodlv",
-            "email": "ignacio.delavega@ing.austral.edu.ar"
-          }
         }
       }
     }
