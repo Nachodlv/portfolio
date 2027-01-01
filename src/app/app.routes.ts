@@ -5,7 +5,7 @@ import {findProject, getTabOfProject, projectsPath, projectTabs} from './models/
 export const routes: Routes = [
   // Not a redirect: a prerendered one drops the fragment, which old links need
   { path: '', pathMatch: 'full', component: ProjectsComponent, data: { tab: projectTabs[0] } },
-  ...projectTabs.map((tab): Route => ({ path: tab.url, component: ProjectsComponent, data: { tab } })),
+  ...projectTabs.map((tab): Route => ({ path: tab.url.substring(1), component: ProjectsComponent, data: { tab } })),
   {
     path: `${projectsPath}/:id`,
     component: ProjectsComponent,

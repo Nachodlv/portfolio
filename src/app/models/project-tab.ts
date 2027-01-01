@@ -7,12 +7,13 @@ export interface ProjectTab {
   projectGroups: ProjectGroup[];
 }
 
-const allProjectsTab: ProjectTab = { heading: 'All Projects', url: 'all-projects', projectGroups: allProjects };
+const allProjectsTab: ProjectTab = { heading: 'All Projects', url: '/all-projects', projectGroups: allProjects };
 
+/** The links in 404.html must match these */
 export const projectTabs: ProjectTab[] = [
-  { heading: 'Professional Projects', url: 'professional-projects', projectGroups: professionalGroup },
-  { heading: 'Talks', url: 'talks', projectGroups: talksGroup },
-  { heading: 'Personal Projects', url: 'personal-projects', projectGroups: personalGroup },
+  { heading: 'Professional Projects', url: '/professional-projects', projectGroups: professionalGroup },
+  { heading: 'Talks', url: '/talks', projectGroups: talksGroup },
+  { heading: 'Personal Projects', url: '/personal-projects', projectGroups: personalGroup },
   allProjectsTab,
 ];
 
@@ -43,7 +44,7 @@ export function getTabOfPath(path: string): ProjectTab {
   if (firstSegment === projectsPath) {
     return getTabOfProject(id);
   }
-  return projectTabs.find(tab => tab.url === firstSegment) ?? projectTabs[0];
+  return projectTabs.find(tab => tab.url === `/${firstSegment}`) ?? projectTabs[0];
 }
 
 /**
@@ -56,7 +57,7 @@ export function getPathOfOldLink(fragment: string): string | undefined {
   }
   const path = fragment.substring(1);
   const project = findProject(splitPath(path)[1]);
-  return project ? getProjectUrl(project) : `/${getTabOfPath(path).url}`;
+  return project ? getProjectUrl(project) : getTabOfPath(path).url;
 }
 
 function splitPath(path: string): string[] {

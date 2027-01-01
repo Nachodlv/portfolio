@@ -14,7 +14,7 @@
   </tabset>
   <noscript>
     @for (tab of tabs; track tab.url) {
-      <a class="mr-3" [href]="'/' + tab.url">{{tab.heading}}</a>
+      <a class="mr-3" [href]="tab.url">{{tab.heading}}</a>
     }
   </noscript>
 </div>

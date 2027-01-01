@@ -40,8 +40,12 @@ export class ProjectComponent implements OnInit, OnDestroy {
     this.route.paramMap
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(paramMap => {
-        if (paramMap.get('id') === this.project().id) {
-          this.openProjectDetails();
+        // Closing the pop-up changes the address but not the route, so the route alone could open it again when a
+        // search recreates this component
+        const path = this.location.path().split('?')[0];
+        if (paramMap.get('id') === this.project().id && path === this.projectUrl()) {
+          // Not animated, because the prerendered page already shows the project
+          this.openProjectDetails(false);
         } else {
           this.bsModalRef?.hide();
         }
@@ -61,7 +65,7 @@ export class ProjectComponent implements OnInit, OnDestroy {
     }
   }
 
-  protected openProjectDetails() {
+  protected openProjectDetails(animated = true) {
     const tab: ProjectTab = this.route.snapshot.data['tab'];
     const projectUrl = this.projectUrl();
     this.location.replaceState(projectUrl);
@@ -70,6 +74,7 @@ export class ProjectComponent implements OnInit, OnDestroy {
     const modalRef = this.modalService.show(ProjectDetailsComponent, {
       initialState: {project: this.project()},
       class: 'modal-lg',
+      animated,
     });
     this.bsModalRef = modalRef;
     modalRef.onHidden?.pipe(take(1)).subscribe(() => {
@@ -78,7 +83,7 @@ export class ProjectComponent implements OnInit, OnDestroy {
       }
       // The address already points somewhere else when the modal was closed by a navigation
       if (this.location.path() === projectUrl) {
-        this.location.replaceState(`/${tab.url}`);
+        this.location.replaceState(tab.url);
         this.metadata.setTab(tab);
       }
     });

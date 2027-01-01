@@ -16,7 +16,7 @@ export class PageMetadata {
   private readonly meta = inject(Meta);
 
   setTab(tab: ProjectTab): void {
-    this.set(tab.heading, `${tab.heading} by ${author}`, `/${tab.url}`, defaultImage);
+    this.set(tab.heading, `${tab.heading} by ${author}`, tab.url, defaultImage);
   }
 
   setProject(project: Project): void {

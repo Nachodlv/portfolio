@@ -32,7 +32,7 @@ export class SectionsComponent {
     // The tab matching the address is also selected when the page loads. Navigating then would replace a project's
     // address with its tab's.
     if (url !== this.getUrlOfCurrentTab()) {
-      this.router.navigate([`/${url}`]);
+      this.router.navigate([url]);
     }
   }
 
