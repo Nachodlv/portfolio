@@ -3,8 +3,8 @@ import {ProjectMedia, ProjectMediaType} from '../project-media';
 import {Project, ProjectDetails} from '../project';
 
 const projectNimbleGiantChallenge = new Project(
-  'nimble-giant-challenge',
-  'NGD Challenge',
+  'saber-latam-challenge',
+  'Saber Latam Challenge',
   new ProjectMedia('/assets/images/projects/nimble-giant-challenge/nimble-giant-challenge1.gif'),
   [Technologies.UnrealEngine, Technologies.Cpp],
   [
@@ -14,7 +14,7 @@ const projectNimbleGiantChallenge = new Project(
     new ProjectMedia('/assets/images/projects/nimble-giant-challenge/nimble-giant-challenge4.png', ProjectMediaType.IMAGE),
     ProjectMedia.newDiagramMedia('/assets/images/projects/nimble-giant-challenge/class-diagram.webp', 'Class diagram'),
   ], [
-    'This game was made as a challenge for Nimble Giant game programmer role. It\'s a multiplayer shooter where you need to shoot the ' +
+    'This game was made as a challenge for Saber Latam\'s game programmer role. It\'s a multiplayer shooter where you need to shoot the ' +
     'colored cubes. When a cube is hit is destroyed and all cubes of the same color next to this one will also be destroyed. The more ' +
     'cubes you destroy with one bullet, the more score you will earn',
     'All the game logic was made with C++ and it was used the \"First Person\" template in C++ provided by Unreal Engine'

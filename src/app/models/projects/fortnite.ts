@@ -14,7 +14,7 @@ const projectFortnite = new Project(
   ], [
     'Fortnite creative is a sandbox mode within Fortnite that allows players to design and build their owner islands, ' +
     'games and experiences. Players can use devices to modify the game rules',
-    'While working at Nimble Giant Entertainment I helped Epic Games to implement new devices.'
+    'While working at Saber Latam I helped Epic Games to implement new devices.'
   ], {
     startDate: new Date(2020, 11),
     finishDate: new Date(2021, 7),
