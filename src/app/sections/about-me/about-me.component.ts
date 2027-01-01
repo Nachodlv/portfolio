@@ -1,6 +1,5 @@
 import {Component} from '@angular/core';
 import {envelopeIcon, githubIcon, linkedInIcon, userIcon} from '../../svgs/svgs';
-import {ProjectMedia} from '../../models/project-media';
 import {CircularButtonComponent} from './circular-button/circular-button.component';
 
 @Component({
@@ -15,5 +14,5 @@ export class AboutMeComponent {
   protected readonly envelopeIcon = envelopeIcon;
   protected readonly userIcon = userIcon;
 
-  protected readonly profileImage = ProjectMedia.getGoogleDriveUrl('1TWZjFD9tM5P4w5zWc_rciI3wpoHdgf2z');
+  protected readonly profileImage = 'assets/images/profile.webp';
 }
