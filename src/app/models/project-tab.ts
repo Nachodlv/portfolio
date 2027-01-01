@@ -40,26 +40,9 @@ export function getTabOfProject(id: string): ProjectTab {
 }
 
 export function getTabOfPath(path: string): ProjectTab {
-  const [firstSegment, id] = splitPath(path);
+  const [firstSegment, id] = path.split(/[?#]/)[0].split('/').filter(segment => segment);
   if (firstSegment === projectsPath) {
     return getTabOfProject(id);
   }
   return projectTabs.find(tab => tab.url === `/${firstSegment}`) ?? projectTabs[0];
-}
-
-/**
- * Translates the addresses used before the site had clean ones: `#/<tab>` and `#/<tab>/<project id>`.
- * Returns undefined when the fragment isn't one of them.
- */
-export function getPathOfOldLink(fragment: string): string | undefined {
-  if (!fragment.startsWith('#/')) {
-    return undefined;
-  }
-  const path = fragment.substring(1);
-  const project = findProject(splitPath(path)[1]);
-  return project ? getProjectUrl(project) : getTabOfPath(path).url;
-}
-
-function splitPath(path: string): string[] {
-  return path.split(/[?#]/)[0].split('/').filter(segment => segment);
 }
